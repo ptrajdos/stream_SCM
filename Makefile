@@ -64,7 +64,7 @@ pypackages: venv
 
 test: pypackages
 	mkdir -p ${LOGDIR}  
-	${ACTIVATE}; ${COVERAGE} run --branch  --source=${SRCDIR} -m unittest discover -p '*_test.py' -v -s ${TESTDIR} 2>&1 |tee -a ${LOGFILE}
+	${ACTIVATE}; ${COVERAGE} run --branch  --source=${SRCDIR} -m unittest discover -p '*_test.py' -v -t ${ROOTDIR} -s ${TESTDIR} 2>&1 |tee -a ${LOGFILE}
 	${ACTIVATE}; ${COVERAGE} html --show-contexts
 
 
